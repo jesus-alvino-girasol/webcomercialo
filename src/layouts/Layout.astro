@@ -25,9 +25,44 @@ const {
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <title>{title}</title>
     <ClientRouter />
+
+    <!-- Google Tag Manager -->
+    <script is:inline type="text/javascript">
+      window.dataLayer = window.dataLayer || [];
+      (function(w,d,s,l,i){
+        w[l]=w[l]||[];
+        w[l].push({'gtm.start': new Date().getTime(), event:'gtm.js'});
+        var f=d.getElementsByTagName(s)[0],
+            j=d.createElement(s),
+            dl=l!='dataLayer'?'&l='+l:'';
+        j.async=true;
+        j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+        f.parentNode.insertBefore(j,f);
+      })(window,document,'script','dataLayer','GTM-P2PB7T7Z'); // <-- Pon tu ID real aquí
+    </script>
+    <script is:inline type="text/javascript">
+      document.addEventListener('astro:page-load', () => {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+          event: 'gtm.js',
+          'gtm.start': new Date().getTime()
+        });
+        window.dataLayer.push({
+          event: 'page_view',
+          page_location: window.location.href,
+          page_title: document.title
+        });
+      });
+    </script>
+
   </head>
   <body>
     <slot />
     <script src="../scripts/main.ts"></script>
+    <script src="../scripts/main.ts"></script>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P2PB7T7Z"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
   </body>
 </html>
